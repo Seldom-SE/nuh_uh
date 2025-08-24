@@ -1,0 +1,8 @@
+[Unit]
+Description=Blocks given programs on a given schedule
+
+[Service]
+ExecStart=/usr/sbin/nuh_uh
+
+[Install]
+WantedBy=multi-user.target
