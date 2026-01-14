@@ -1,3 +1,4 @@
+use std::ops::{BitAnd, BitOr};
 use std::time::Duration;
 
 use anyhow::{Error, Result, anyhow};
@@ -73,7 +74,13 @@ async fn run(config: &Config<NaiveTime>) -> Result<Never, Error> {
     loop {
         interval.tick().await;
         let now = Local::now().time();
-        if now < config.start || now >= config.end {
+
+        if if config.start < config.end {
+            bool::bitor
+        } else {
+            bool::bitand
+        }(now < config.start, now >= config.end)
+        {
             continue;
         }
 
